@@ -1,6 +1,7 @@
 public import jni
 
-public var jni: JNI! // this gets set "OnLoad" so should always exist
+// Set once in JNI_OnLoad, before any other Swift code runs, and `JNI` attaches each calling thread to the VM itself.
+nonisolated(unsafe) public var jni: JNI!
 
 #if !STATIC_SWIFT_STDLIB
 @_cdecl("JNI_OnLoad")
